@@ -97,7 +97,7 @@ export default function Catacarr() {
     return (
 
         <div>
-            <Agregaritem/>
+            <Agregaritem setProduct={setProduct} products={products}/>
             <Catalogo products={products} onClick={agregar}></Catalogo>
             <Carrito products={productsCarr} onClick={eliminar}></Carrito>
         </div>
