@@ -1,7 +1,14 @@
 import React from 'react'
 import { useState } from 'react';
+import { useProductos } from '../context/productos';
 
-export default function Agregaritem({setProduct, products}) {
+
+export default function Agregaritem() {
+  
+   
+    
+    const {setProduct,products,tema}= useProductos();
+
     const [visible, setVisible] = useState(false);
 
     const [producti, setProductos] = useState({ nombre: "", cantidad: 1, id: Date.now(), descripcion: "", src: null });
@@ -23,7 +30,7 @@ export default function Agregaritem({setProduct, products}) {
         <div className="flex justify-center">
             <div className="relative flex flex-col shadow-md shadow-gray-30 border border-gray-300 w-6/12 bg-white rounded ">
                 <div className="flex justify-center mb-2">
-                    <p >Agregar Item</p>
+                    <p >Agregar Item {tema}</p>
                 </div>
                 <div className="absolute right-4">
                     <button onClick={() => setVisible(!visible)} className="cursor-pointer hover:scale-125 transition-transform">
@@ -78,7 +85,7 @@ export default function Agregaritem({setProduct, products}) {
                                
                                 onChange={guardarImagen}
                             />
-                            <button className=' bg-blue-600 text-white my-2 px-6 py-2 rounded shadow-md shadow-gray-600 hover:bg-blue-900 active:scale-95 transition-all duration-150 hover:scale-110 w-120 h-15 active:bg-green-600 '>Agregar Equipo</button>
+                            <button className=' bg-blue-600 text-white my-2 px-6 py-2 rounded shadow-md shadow-gray-600 hover:bg-blue-900 active:scale-95 transition-all duration-150 hover:scale-110 w-120 h-15 active:bg-green-600 '>Agregar Equipo {tema} </button>
 
                         </form>
 
